@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: go-service-dashboard-rps
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  go-service-rps.json: |
+    {"uid":"go-rps","title":"Go service RPS","schemaVersion":39,"version":1,"refresh":"10s","time":{"from":"now-30m","to":"now"},"panels":[{"type":"timeseries","title":"RPS","id":1,"datasource":{"type":"prometheus","uid":"prometheus"},"gridPos":{"h":12,"w":24,"x":0,"y":0},"targets":[{"refId":"A","expr":"sum(rate(http_requests_total[1m]))","legendFormat":"rps"}],"fieldConfig":{"defaults":{"unit":"reqps","color":{"mode":"palette-classic"}},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom","showLegend":true},"tooltip":{"mode":"single"}}}]}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: go-service-dashboard-latency
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  go-service-latency.json: |
+    {"uid":"go-latency","title":"Go service latency","schemaVersion":39,"version":1,"refresh":"10s","time":{"from":"now-30m","to":"now"},"panels":[{"type":"timeseries","title":"Latency p95","id":1,"datasource":{"type":"prometheus","uid":"prometheus"},"gridPos":{"h":12,"w":24,"x":0,"y":0},"targets":[{"refId":"A","expr":"histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[1m])))","legendFormat":"p95"}],"fieldConfig":{"defaults":{"unit":"s","color":{"mode":"palette-classic"}},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom","showLegend":true},"tooltip":{"mode":"single"}}}]}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: go-service-dashboard-anomaly
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  go-service-anomaly.json: |
+    {"uid":"go-anomaly","title":"Go service anomaly rate","schemaVersion":39,"version":1,"refresh":"10s","time":{"from":"now-30m","to":"now"},"panels":[{"type":"timeseries","title":"Anomalies in the last minute","id":1,"datasource":{"type":"prometheus","uid":"prometheus"},"gridPos":{"h":12,"w":24,"x":0,"y":0},"targets":[{"refId":"A","expr":"sum(anomaly_rate)","legendFormat":"anomaly_rate"}],"fieldConfig":{"defaults":{"unit":"short","color":{"mode":"palette-classic"}},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom","showLegend":true},"tooltip":{"mode":"single"}}}]}

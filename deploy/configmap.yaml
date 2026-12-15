@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: go-service
+data:
+  WINDOW: "50"
+  Z_THRESHOLD: "2"
